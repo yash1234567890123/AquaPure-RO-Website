@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaPure RO Services</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">💧 AquaPure RO</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="services.html">Services</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a href="products.html">Products</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>Pure Water For A Healthy Life</h1>
+
+        <p>
+            Professional RO Installation, Repair and Maintenance Services
+        </p>
+
+        <a href="#contact">
+    <button>Book Service</button>
+</a>
+    </section>
+
+   <!-- Services Section -->
+
+<section id="services">
+
+    <h2>Our Services</h2>
+
+    <div class="service-container">
+
+        <div class="service-card">
+            <img src="images/installation.jpg" alt="RO Installation">
+            <h3>
+    <a href="installation.html">RO Installation</a>
+</h3>
+            <p>Complete installation for homes and offices.</p>
+        </div>
+
+        <div class="service-card">
+            <img src="images/repair.jpg" alt="RO Repair">
+            <h3>
+    <a href="repair.html">RO Repair</a>
+</h3>
+            <p>Fast and reliable repair services.</p>
+        </div>
+
+        <div class="service-card">
+            <img src="images/filter.jpg" alt="Filter Replacement">
+            <h3>
+    <a href="filter.html">Filter Replacement</a>
+</h3>
+            <p>Timely filter and membrane replacement.</p>
+        </div>
+
+    </div>
+
+</section>
+
+ <section id="stats">
+
+    <h2>Our Achievements</h2>
+
+    <div class="why-container">
+
+        <div class="why-card">
+            <h2>500+</h2>
+            <p>Happy Customers</p>
+        </div>
+
+        <div class="why-card">
+            <h2>1000+</h2>
+            <p>Services Completed</p>
+        </div>
+
+        <div class="why-card">
+            <h2>5+</h2>
+            <p>Years Experience</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- About Section -->
+
+ <section id="why-us">
+
+    <h2>Why Choose Us</h2>
+
+    <div class="why-container">
+
+        <div class="why-card">
+            <h3>Certified Technicians</h3>
+            <p>Experienced professionals for all RO brands.</p>
+        </div>
+
+        <div class="why-card">
+            <h3>Affordable Pricing</h3>
+            <p>Quality service at reasonable rates.</p>
+        </div>
+
+        <div class="why-card">
+            <h3>Quick Service</h3>
+            <p>Same day visit for most service requests.</p>
+        </div>
+
+    </div>
+
+</section>
+
+   
+
+</section>
+
+<section id="testimonials">
+
+    <h2>What Our Customers Say</h2>
+
+    <div class="why-container">
+
+        <div class="why-card">
+            <p>
+                Excellent RO service. Technician arrived on time and solved the issue quickly.
+            </p>
+            <strong>- Rajesh Sharma</strong>
+        </div>
+
+        <div class="why-card">
+            <p>
+                Very professional installation and affordable pricing.
+            </p>
+            <strong>- Amit Verma</strong>
+        </div>
+
+        <div class="why-card">
+            <p>
+                Best RO service in the area. Highly recommended.
+            </p>
+            <strong>- Sunil Gupta</strong>
+        </div>
+
+    </div>
+
+<section id="featured-products">
+
+    <h2>Featured Products</h2>
+
+   <div class="product-container" id="featuredProductsContainer">
+
+</div>
+
+</section>
+
+    <section id="about">
+
+        <h2>About Us</h2>
+
+        <p>
+            We provide professional RO solutions with quality service,
+            experienced technicians and customer satisfaction.
+        </p>
+
+    </section>
+
+    
+
+</section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+
+        <h2>Contact Us</h2>
+
+        <form id="contactForm">
+
+
+            <input type="text" id="name" placeholder="Enter Your Name">
+
+<input type="email" id="email" placeholder="Enter Your Email">
+
+<input type="tel" id="phone" placeholder="Enter Your Phone Number">
+
+<textarea id="message" placeholder="Enter Your Message"></textarea>
+
+            <button type="submit">Send Inquiry</button>
+
+        <form id="contactForm">
+
+
+    </section>
+
+  <a href="https://wa.me/9199999999999" class="whatsapp-btn">
+    WhatsApp
+</a>
+
+    <footer>
+
+    <h3>AquaPure RO Services</h3>
+
+    <p>Professional RO Installation, Repair and Maintenance Services</p>
+
+    <p>📞 Phone: +91 98765 43210</p>
+
+    <p>📧 Email: info@aquapurero.com</p>
+
+    <p>📍 Bhopal, Madhya Pradesh</p>
+
+    <br>
+
+    <p>© 2026 AquaPure RO Services. All Rights Reserved.</p>
+   <div class="admin-login-btn">
+ <a href="login.html">Admin Login</a>
+</div>
+
+</footer>
+<a href="https://wa.me/919876543210" class="whatsapp-btn">
+    WhatsApp
+</a>
+    <script src="script.js"></script>
+
+
+    <script>
+async function loadFeaturedProducts() {
+    try {
+        const response = await fetch("http://localhost:5000/products");
+        const products = await response.json();
+
+        const container = document.getElementById(
+            "featuredProductsContainer"
+        );
+
+        container.innerHTML = "";
+
+        products.slice(0, 3).forEach((product) => {
+           container.innerHTML += `
+    <div class="product-card">
+        <img src="${product.image}" alt="${product.name}">
+        <h3>${product.name}</h3>
+        <p>${product.description}</p>
+        <p>Price: ₹${product.price}</p>
+    </div>
+`;
+        });
+
+    } catch (error) {
+        console.error("Error loading featured products:", error);
+    }
+}
+
+loadFeaturedProducts();
+</script>
+
+</body>
+</html>

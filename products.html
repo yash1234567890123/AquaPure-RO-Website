@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RO Products - AquaPure RO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+       <div class="logo">💧 AquaPure RO</div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="products.html">Products</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Our RO Products</h1>
+        <p>High Quality Water Purifiers For Every Need</p>
+    </section>
+
+    <section id="products">
+
+        <h2>Popular Products</h2>
+
+       <div class="product-container" id="productContainer">
+
+</div>
+</section>
+    <footer>
+        <p>© 2026 AquaPure RO Services. All Rights Reserved.</p>
+    </footer>
+
+<script>
+async function loadProducts() {
+    try {
+        const response = await fetch("http://localhost:5000/products");
+        const products = await response.json();
+
+        const productContainer =
+            document.getElementById("productContainer");
+
+        productContainer.innerHTML = "";
+
+        products.forEach((product) => {
+           productContainer.innerHTML += `
+ <div class="product-card">
+ <img src="${product.image}" alt="${product.name}">
+ <h3>${product.name}</h3>
+ <p>${product.description}</p>
+ <p>Price: ₹${product.price}</p>
+ </div>
+`;
+        });
+
+    } catch (error) {
+        console.error("Error loading products:", error);
+    }
+}
+
+loadProducts();
+</script>
+
+</body>
+</html>

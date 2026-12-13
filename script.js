@@ -1,0 +1,47 @@
+const form = document.getElementById("contactForm");
+console.log("Script Loaded");
+
+form.addEventListener("submit", async function(event){
+    console.log("Form Submitted");
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const phone = document.getElementById("phone").value;
+    const message = document.getElementById("message").value;
+
+    try {
+        console.log("About to send request");
+        const response = await fetch("http://localhost:5000/inquiry", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                name,
+                email,
+                phone,
+                message
+            })
+
+        });
+        console.log("Request completed");
+        const data = await response.json();
+
+        alert(data.message);
+
+        form.reset();
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Error connecting to server");
+
+    }
+
+});

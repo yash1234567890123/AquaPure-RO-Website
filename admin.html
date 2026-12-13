@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaPure Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section class="admin-section">
+
+        <div class="admin-header">
+
+    <h1>💧 AquaPure Admin Dashboard</h1>
+    <p class="admin-subtitle">
+Manage inquiries, products and website content
+</p>
+
+    <div>
+
+       
+
+        <button onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+</div>
+
+       <div id="inquiriesContainer">
+
+</div>
+
+<hr>
+
+<h2 class="dashboard-heading">
+➕ Add Product
+</h2>
+
+<form id="productForm">
+
+ <input
+  type="text"
+  id="productName"
+  placeholder="Product Name"
+  required
+ >
+
+ <br><br>
+
+ <input
+  type="text"
+  id="productPrice"
+  placeholder="Product Price"
+  required
+ >
+
+ <br><br>
+
+ <textarea
+ id="productDescription"
+ placeholder="Product Description"
+ required
+></textarea>
+
+<br><br>
+
+<input
+ type="text"
+ id="productImage"
+ placeholder="Image Path (example: images/product1.jpg)"
+ required
+>
+
+<br><br>
+
+<button type="submit">
+ Save Product
+</button>
+
+</form>
+
+<hr>
+
+<h2 class="dashboard-heading">
+📦 Products
+</h2>
+
+<div id="productsContainer">
+
+</div>
+
+    </section>
+
+    <script src="admin.js"></script>
+
+</body>
+</html>
