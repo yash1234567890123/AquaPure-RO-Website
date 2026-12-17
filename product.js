@@ -12,7 +12,7 @@ const image = document.getElementById("image").value;
     try {
 
         const response = await fetch(
-            "http://localhost:5000/products",
+            "https://aquapure-ro-website.onrender.com/products",
             {
                 method: "POST",
 

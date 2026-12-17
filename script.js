@@ -13,7 +13,7 @@ form.addEventListener("submit", async function(event){
 
     try {
         console.log("About to send request");
-        const response = await fetch("http://localhost:5000/inquiry", {
+        const response = await fetch("https://aquapure-ro-website.onrender.com/inquiry", {
 
             method: "POST",
 

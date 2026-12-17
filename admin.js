@@ -7,7 +7,7 @@ async function loadInquiries() {
 
     try {
 
-        const response = await fetch("http://localhost:5000/inquiries");
+        const response = await fetch("https://aquapure-ro-website.onrender.com/inquiries");
 
         const inquiries = await response.json();
 
@@ -60,7 +60,7 @@ async function deleteInquiry(id) {
     try {
 
         const response = await fetch(
-            `http://localhost:5000/inquiries/${id}`,
+            `https://aquapure-ro-website.onrender.com/inquiries/${id}`,
             {
                 method: "DELETE"
             }
@@ -111,7 +111,7 @@ document.getElementById("productImage").value;
   try {
 
    const response = await fetch(
-    "http://localhost:5000/products",
+    "https://aquapure-ro-website.onrender.com/products",
     {
      method: "POST",
 
@@ -150,7 +150,7 @@ async function loadProducts() {
  try {
 
   const response = await fetch(
-   "http://localhost:5000/products"
+   "https://aquapure-ro-website.onrender.com/products"
   );
 
   const products = await response.json();
@@ -162,7 +162,8 @@ async function loadProducts() {
 
   products.forEach(product => {
 
-   const card = document.createElement("div");
+  const card = document.createElement("div");
+card.classList.add("admin-product-card");
 
   card.innerHTML = `
  <img
@@ -225,7 +226,7 @@ async function deleteProduct(id) {
  try {
 
   const response = await fetch(
-   `http://localhost:5000/products/${id}`,
+   `https://aquapure-ro-website.onrender.com/products/${id}`,
    {
     method: "DELETE"
    }
@@ -284,7 +285,7 @@ if (image === null) return;
  try {
 
   const response = await fetch(
-   `http://localhost:5000/products/${id}`,
+   `https://aquapure-ro-website.onrender.com/products/${id}`,
    {
     method: "PUT",
 

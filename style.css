@@ -729,3 +729,13 @@ hr{
  border-radius:12px;
  margin-bottom:15px;
 }
+/* Spacing between Admin Product buttons */
+
+.admin-product-card button{
+ display:inline-block;
+ width:auto;
+ padding:10px 12px;
+ margin:8px 3px;
+ font-size:14px;
+ white-space:nowrap;
+}
