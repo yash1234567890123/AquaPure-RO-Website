@@ -293,11 +293,12 @@ if (image === null) return;
      "Content-Type": "application/json"
     },
 
-    body: JSON.stringify({
-     name,
-     price,
-     description
-    })
+ body: JSON.stringify({
+ name,
+ price,
+ description,
+ image
+})
    }
   );
 
