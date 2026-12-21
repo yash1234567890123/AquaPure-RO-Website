@@ -1,13 +1,32 @@
-if (localStorage.getItem("adminLoggedIn") !== "true") {
+// Get the JWT token saved during admin login
+const adminToken = sessionStorage.getItem("adminToken");
 
+// Redirect to login if no token exists
+if (!adminToken) {
     window.location.replace("login.html");
-
 }
 async function loadInquiries() {
 
     try {
 
-        const response = await fetch("https://aquapure-ro-website.onrender.com/inquiries");
+        const response = await fetch(
+    "http://localhost:5000/inquiries",
+    {
+        headers: {
+            "Authorization": `Bearer ${adminToken}`
+        }
+    }
+);
+
+if (!response.ok) {
+    if (response.status === 401 || response.status === 403) {
+        sessionStorage.removeItem("adminToken");
+        window.location.replace("login.html");
+        return;
+    }
+
+    throw new Error("Failed to load inquiries");
+}
 
         const inquiries = await response.json();
 
@@ -20,16 +39,41 @@ async function loadInquiries() {
 
             card.classList.add("inquiry-card");
 
-            card.innerHTML = `
-    <h3>${inquiry.name}</h3>
-    <p><strong>Email:</strong> ${inquiry.email}</p>
-    <p><strong>Phone:</strong> ${inquiry.phone}</p>
-    <p><strong>Message:</strong> ${inquiry.message}</p>
+           // Display customer information safely
+const heading = document.createElement("h3");
+heading.textContent = inquiry.name || "";
+card.appendChild(heading);
 
-    <button onclick="deleteInquiry('${inquiry._id}')">
-        Delete Inquiry
-    </button>
-`;
+const fields = [
+    ["Email", inquiry.email],
+    ["Phone", inquiry.phone],
+    ["Message", inquiry.message]
+];
+
+fields.forEach(([label, value]) => {
+    const paragraph = document.createElement("p");
+    const strong = document.createElement("strong");
+
+    strong.textContent = label + ": ";
+    paragraph.appendChild(strong);
+
+    paragraph.appendChild(
+        document.createTextNode(value || "")
+    );
+
+    card.appendChild(paragraph);
+});
+
+// Create the Delete Inquiry button
+const deleteButton = document.createElement("button");
+
+deleteButton.textContent = "Delete Inquiry";
+
+deleteButton.addEventListener("click", () => {
+    deleteInquiry(inquiry._id);
+});
+
+card.appendChild(deleteButton);
 
             container.appendChild(card);
 
@@ -60,11 +104,24 @@ async function deleteInquiry(id) {
     try {
 
         const response = await fetch(
-            `https://aquapure-ro-website.onrender.com/inquiries/${id}`,
-            {
-                method: "DELETE"
-            }
-        );
+    `http://localhost:5000/inquiries/${id}`,
+    {
+        method: "DELETE",
+        headers: {
+            "Authorization": `Bearer ${adminToken}`
+        }
+    }
+);
+
+if (!response.ok) {
+    if (response.status === 401 || response.status === 403) {
+        sessionStorage.removeItem("adminToken");
+        window.location.replace("login.html");
+        return;
+    }
+
+    throw new Error("Failed to delete inquiry");
+}
 
         const data = await response.json();
 
@@ -84,8 +141,13 @@ async function deleteInquiry(id) {
 
 function logout() {
 
+    // Remove the JWT token
+    sessionStorage.removeItem("adminToken");
+
+    // Remove the old login flag, if it still exists
     localStorage.removeItem("adminLoggedIn");
 
+    // Redirect to the login page
     window.location.replace("login.html");
 
 }
@@ -105,28 +167,38 @@ if (productForm) {
 
   const description =
    document.getElementById("productDescription").value;
-   const image =
-document.getElementById("productImage").value;
+   const image = document.getElementById("productImage").value.trim();
 
   try {
 
    const response = await fetch(
-    "https://aquapure-ro-website.onrender.com/products",
+    "http://localhost:5000/products",
     {
-     method: "POST",
+        method: "POST",
 
-     headers: {
-      "Content-Type": "application/json"
-     },
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${adminToken}`
+        },
 
-     body: JSON.stringify({
- name,
- price,
- description,
- image
-})
+        body: JSON.stringify({
+            name,
+            price,
+            description,
+            image
+        })
     }
-   );
+);
+
+if (!response.ok) {
+    if (response.status === 401 || response.status === 403) {
+        sessionStorage.removeItem("adminToken");
+        window.location.replace("login.html");
+        return;
+    }
+
+    throw new Error("Failed to save product");
+}
 
    const data = await response.json();
 
@@ -165,40 +237,89 @@ async function loadProducts() {
   const card = document.createElement("div");
 card.classList.add("admin-product-card");
 
-  card.innerHTML = `
- <img
-  src="${product.image || 'images/product1.jpg'}"
-  alt="${product.name}"
-  style="width:120px;height:auto;"
- >
+  // Safely display product image
+const image = document.createElement("img");
 
- <h3>${product.name}</h3>
+const imagePath = product.image || "images/product1.jpg";
 
- <p>
- <strong>Price:</strong>
- ₹${product.price}
- </p>
+image.src = (
+    imagePath.startsWith("images/") ||
+    imagePath.startsWith("https://")
+)
+    ? imagePath
+    : "images/product1.jpg";
 
- <p>
- ${product.description}
- </p>
+image.alt = product.name || "RO Product";
+image.style.width = "120px";
+image.style.height = "auto";
 
-<button onclick="editProduct(
- '${product._id}',
- '${product.name}',
- '${product.price}',
- '${product.description}',
- '${product.image}'
-)">
- Edit Product
- </button>
+card.appendChild(image);
 
- <button onclick="deleteProduct('${product._id}')">
- Delete Product
- </button>
 
- <hr>
-`;
+// Product name
+const heading = document.createElement("h3");
+
+heading.textContent = product.name || "";
+
+card.appendChild(heading);
+
+
+// Product price
+const price = document.createElement("p");
+
+const priceLabel = document.createElement("strong");
+priceLabel.textContent = "Price: ";
+
+price.appendChild(priceLabel);
+
+price.appendChild(
+    document.createTextNode("₹" + (product.price || ""))
+);
+
+card.appendChild(price);
+
+
+// Product description
+const description = document.createElement("p");
+
+description.textContent = product.description || "";
+
+card.appendChild(description);
+
+
+// Edit Product button
+const editButton = document.createElement("button");
+
+editButton.textContent = "Edit Product";
+
+editButton.addEventListener("click", () => {
+    editProduct(
+        product._id,
+        product.name,
+        product.price,
+        product.description,
+        product.image
+    );
+});
+
+card.appendChild(editButton);
+
+
+// Delete Product button
+const deleteButton = document.createElement("button");
+
+deleteButton.textContent = "Delete Product";
+
+deleteButton.addEventListener("click", () => {
+    deleteProduct(product._id);
+});
+
+card.appendChild(deleteButton);
+
+
+// Separator
+card.appendChild(document.createElement("hr"));
+
 
    productsContainer.appendChild(card);
 
@@ -226,11 +347,24 @@ async function deleteProduct(id) {
  try {
 
   const response = await fetch(
-   `https://aquapure-ro-website.onrender.com/products/${id}`,
-   {
-    method: "DELETE"
-   }
-  );
+    `http://localhost:5000/products/${id}`,
+    {
+        method: "DELETE",
+        headers: {
+            "Authorization": `Bearer ${adminToken}`
+        }
+    }
+);
+
+if (!response.ok) {
+    if (response.status === 401 || response.status === 403) {
+        sessionStorage.removeItem("adminToken");
+        window.location.replace("login.html");
+        return;
+    }
+
+    throw new Error("Failed to delete product");
+}
 
   const data = await response.json();
 
@@ -284,23 +418,34 @@ if (image === null) return;
 
  try {
 
-  const response = await fetch(
-   `https://aquapure-ro-website.onrender.com/products/${id}`,
-   {
-    method: "PUT",
+ const response = await fetch(
+    `http://localhost:5000/products/${id}`,
+    {
+        method: "PUT",
 
-    headers: {
-     "Content-Type": "application/json"
-    },
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${adminToken}`
+        },
 
- body: JSON.stringify({
- name,
- price,
- description,
- image
-})
-   }
-  );
+        body: JSON.stringify({
+            name,
+            price,
+            description,
+            image
+        })
+    }
+);
+
+if (!response.ok) {
+    if (response.status === 401 || response.status === 403) {
+        sessionStorage.removeItem("adminToken");
+        window.location.replace("login.html");
+        return;
+    }
+
+    throw new Error("Failed to update product");
+}
 
   const data = await response.json();
 
