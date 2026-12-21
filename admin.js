@@ -10,7 +10,7 @@ async function loadInquiries() {
     try {
 
         const response = await fetch(
-    "http://localhost:5000/inquiries",
+    "https://aquapure-ro-website.onrender.com/inquiries",
     {
         headers: {
             "Authorization": `Bearer ${adminToken}`
@@ -104,7 +104,7 @@ async function deleteInquiry(id) {
     try {
 
         const response = await fetch(
-    `http://localhost:5000/inquiries/${id}`,
+    `https://aquapure-ro-website.onrender.com/inquiries/${id}`,
     {
         method: "DELETE",
         headers: {
@@ -171,8 +171,8 @@ if (productForm) {
 
   try {
 
-   const response = await fetch(
-    "http://localhost:5000/products",
+const response = await fetch(
+    "https://aquapure-ro-website.onrender.com/products",
     {
         method: "POST",
 
@@ -347,7 +347,7 @@ async function deleteProduct(id) {
  try {
 
   const response = await fetch(
-    `http://localhost:5000/products/${id}`,
+    `https://aquapure-ro-website.onrender.com/products/${id}`,
     {
         method: "DELETE",
         headers: {
@@ -419,7 +419,7 @@ if (image === null) return;
  try {
 
  const response = await fetch(
-    `http://localhost:5000/products/${id}`,
+    `https://aquapure-ro-website.onrender.com/products/${id}`,
     {
         method: "PUT",
 

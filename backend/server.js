@@ -46,6 +46,7 @@ const allowedOrigins = [
     "http://localhost:5500"
 ];
 
+
 app.use(cors({
     origin: function(origin, callback) {
 

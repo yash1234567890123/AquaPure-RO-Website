@@ -10,8 +10,8 @@ async function login() {
 
     try {
 
-        const response = await fetch(
-            "http://localhost:5000/admin/login",
+       const response = await fetch(
+    "https://aquapure-ro-website.onrender.com/admin/login",
             {
                 method: "POST",
                 headers: {
