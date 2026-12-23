@@ -45,3 +45,21 @@ form.addEventListener("submit", async function(event){
     }
 
 });
+// Mobile navigation menu
+const menuToggle = document.querySelector(".menu-toggle");
+const mainNav = document.querySelector("#mainNav");
+
+if (menuToggle && mainNav) {
+    menuToggle.addEventListener("click", () => {
+        const isOpen = mainNav.classList.toggle("active");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    // Close menu when a navigation link is clicked
+    mainNav.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            mainNav.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+        });
+    });
+}

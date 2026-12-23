@@ -739,3 +739,49 @@ hr{
  font-size:14px;
  white-space:nowrap;
 }
+/* Hamburger button hidden on desktop */
+.menu-toggle {
+    display: none;
+}
+
+/* Mobile header */
+@media (max-width: 768px) {
+
+    header {
+        padding: 15px 20px;
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        font-size: 22px;
+        white-space: nowrap;
+    }
+
+    .menu-toggle {
+        display: block;
+        background: transparent;
+        border: none;
+        color: white;
+        font-size: 28px;
+        cursor: pointer;
+        padding: 5px 10px;
+    }
+
+    header nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        padding-top: 15px;
+    }
+
+    header nav.active {
+        display: flex;
+    }
+
+    header nav a {
+        margin: 0;
+        padding: 12px 0;
+        text-align: center;
+        border-top: 1px solid rgba(255,255,255,0.2);
+    }
+}
